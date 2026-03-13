@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "AppSettings": {
+      "title": "Configurações do Aplicativo",
+      "description": "Configurações globais de branding e flags de sistema",
+      "type": "object",
+      "properties": {
+        "branding": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "company": { "type": "string" },
+            "primaryColor": { "type": "string" },
+            "bgImage": { "type": "string" },
+            "icon": { "type": "string" },
+            "customIcon": { "type": "string" },
+            "reportLogo": { "type": "string" }
+          }
+        },
+        "configFlags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "desc": { "type": "string" },
+              "active": { "type": "boolean" }
+            }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string" }
+      }
+    },
+    "Notification": {
+      "title": "Notificação",
+      "description": "Notificações de sistema para o usuário",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "desc": { "type": "string" },
+        "time": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "User": {
+      "title": "Usuário",
+      "description": "Dados do perfil do usuário",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      }
+    }
+  },
+  "firestore": {
+    "/settings/global": {
+      "schema": "AppSettings",
+      "description": "Configurações globais do sistema"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Perfis de usuário"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Notificações globais ou por usuário"
+    }
+  }
+}

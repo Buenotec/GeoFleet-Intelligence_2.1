@@ -1,0 +1,21 @@
+{
+  "name": "GeoFleet Intelligence",
+  "short_name": "GeoFleet",
+  "description": "Advanced fleet intelligence platform with real-time tracking, anomaly detection, and operational BI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#008a5e",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/geofleet/192/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://picsum.photos/seed/geofleet/512/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

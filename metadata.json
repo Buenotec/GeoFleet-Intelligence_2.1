@@ -1,0 +1,7 @@
+{
+  "name": "GeoFleet Intelligence_2.1",
+  "description": "Advanced fleet intelligence platform with real-time tracking, anomaly detection, and operational BI.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
